@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html { scrollbar-gutter: stable; }
+  body { @apply bg-white text-slate-950 antialiased; }
+  button:enabled, select { cursor: pointer; }
+  button:focus-visible, select:focus-visible { @apply outline-2 outline-offset-2 outline-blue-600; }
+  input::-webkit-search-cancel-button { display: none; }
+  mark { @apply rounded-xs bg-blue-100 text-inherit; }
+}
+
+@layer components {
+  .container-width { @apply mx-auto max-w-[1232px] px-5 sm:px-8 lg:px-10; }
+
+  .search-box {
+    @apply flex h-13 items-center gap-3 rounded-lg border border-slate-400 bg-white pr-2 pl-4
+      focus-within:border-blue-600 focus-within:ring-3 focus-within:ring-blue-100
+      motion-safe:transition-shadow sm:h-15 sm:pl-5;
+  }
+  .filter {
+    @apply h-11 w-full appearance-none truncate rounded-md border border-slate-300 bg-white
+      pr-7 pl-2.5 text-sm text-slate-800 hover:border-slate-400 sm:h-10 sm:w-45 sm:pr-8 sm:pl-3;
+  }
+  .icon-button {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-md text-slate-500
+      hover:bg-blue-50 hover:text-blue-700 motion-safe:transition-colors;
+  }
+  .page-button {
+    @apply flex size-10 items-center justify-center rounded-md border border-slate-200 text-slate-700
+      enabled:hover:bg-slate-50 disabled:text-slate-300 sm:size-8;
+  }
+  .text-link { @apply rounded-sm py-1.5 text-sm font-medium text-blue-700 hover:underline; }
+  .empty-state {
+    @apply mt-3 flex flex-col items-center gap-2 rounded-lg border border-slate-200 px-4 py-5 sm:mt-5 sm:px-5 sm:py-14
+      text-center text-sm wrap-anywhere text-slate-600;
+  }
+  .empty-state :is(h2, h3) { @apply mt-1 text-base font-semibold text-slate-950 sm:mt-2 sm:text-lg; }
+
+  .results { @apply w-full border-separate border-spacing-0 text-left text-sm text-slate-800; }
+  .results th {
+    @apply sticky top-0 z-10 bg-slate-100 px-4 py-3 text-[13px] font-semibold text-slate-700
+      first:rounded-tl-md last:rounded-tr-md;
+  }
+  .results td { @apply border-b border-slate-200 px-4 py-4; }
+  .results tbody tr { @apply hover:bg-slate-50; }
+  .results .company { width: 36%; }
+  @media (width >= 64rem) {
+    .results .identifier { width: 23%; }
+    .results .state { width: 12%; }
+    .results .date { width: 13%; }
+  }
+  @media (64rem <= width < 73rem) {
+    .results :is(th, td) { @apply px-2.5; }
+  }
+  .results .identifier .icon-button { @apply sm:size-8; }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap;
+  }
+  .match-note { @apply mt-1 text-[13px] font-medium text-blue-700; }
+
+  /* The same records reflow into stacked rows on smaller screens. */
+  @media (width < 64rem) {
+    .results, .results tbody { display: block; }
+    .results thead { @apply sr-only; }
+    .results tbody tr {
+      @apply grid items-center gap-x-3 gap-y-1 border-b border-slate-200 py-4 first:border-t;
+      grid-template-columns: auto 1fr auto;
+    }
+    .results td { @apply border-0 p-0; }
+    .results .company, .results .identifier {
+      width: 100%;
+      grid-column: 1 / -1;
+    }
+    .results .state, .results .date { @apply text-[13px] text-slate-700; }
+    .results .date::before { content: "Incorporated "; }
+    .results .status { @apply justify-self-end; }
+  }
+  @media (width < 31rem) {
+    .results tbody tr { grid-template-columns: 1fr auto; }
+    .results .status { grid-column: 2; grid-row: 3 / 5; }
+  }
+  @media (width < 23rem) {
+    .results tbody tr { grid-template-columns: 1fr; }
+    .results .status { grid-column: auto; grid-row: auto; justify-self: start; margin-top: .25rem; }
+    .filter { @apply pr-6 pl-2 text-[13px]; }
+    .container-width { @apply px-3; }
+  }
+  @media (width < 21rem) {
+    .filter { @apply text-xs; }
+  }
+}
