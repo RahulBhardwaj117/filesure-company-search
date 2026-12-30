@@ -1,16 +1,18 @@
 # FileSure company search
 
+[Open the live demo](https://filesure-company-search-three-sooty.vercel.app/)
+
 Find a company by its registered name, a former name or its company number. This demo uses 600 fictional companies. It runs entirely in the browser with React, TypeScript, Tailwind CSS and Vite.
 
 ## Try it
 
 | Search | What to look for |
 | --- | --- |
-| `Manthan Logsitics Private Limited` | Despite the swapped letters, the five matching registrations appear above the longer name containing “India”. |
-| `Everline Foods` | Quillon Agro India Private Limited appears with its former name and an explanation. |
-| `Manthan Logistics Limited` | Select Telangana and Active. Two similar companies remain, and a notice lets you restore the exact match in Kerala. |
-| `U91543WB1991PTC100412` | The closest number ends in 411. The result is labelled “Similar company number”. |
-| `Aarohan Textiles` | No record matches both words. The empty state offers ways to adjust the query. |
+| [Manthan Logsitics Private Limited](https://filesure-company-search-three-sooty.vercel.app/?q=Manthan+Logsitics+Private+Limited) | Despite the swapped letters, the five matching registrations appear above the longer name containing “India”. |
+| [Everline Foods](https://filesure-company-search-three-sooty.vercel.app/?q=Everline+Foods) | Quillon Agro India Private Limited appears with its former name and an explanation. |
+| [Manthan Logistics Limited](https://filesure-company-search-three-sooty.vercel.app/?q=Manthan+Logistics+Limited&state=Telangana&status=Active) | With Telangana and Active selected, two similar companies remain. A notice lets you restore the exact match in Kerala. |
+| [U91543WB1991PTC100412](https://filesure-company-search-three-sooty.vercel.app/?q=U91543WB1991PTC100412) | The closest number ends in 411. The result is labelled “Similar company number”. |
+| [Aarohan Textiles](https://filesure-company-search-three-sooty.vercel.app/?q=Aarohan+Textiles) | No record matches both words. The empty state offers ways to adjust the query. |
 
 Press `/` to focus the search box and `Esc` to clear it. The URL preserves the query and filters, so you can share a search.
 
@@ -49,4 +51,4 @@ Open the URL printed by Vite. No API keys, database or environment variables are
 
 ## Deployment
 
-The site uses the Vite preset on Vercel with `npm run build` and the `dist` output directory.
+Vercel deploys the `main` branch using the Vite preset. It runs `npm run build` and serves the contents of `dist/`.
